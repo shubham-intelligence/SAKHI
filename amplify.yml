@@ -1,0 +1,20 @@
+version: 1
+frontend:
+  phases:
+    preBuild:
+      commands:
+        - if [ -s "$HOME/.nvm/nvm.sh" ]; then . "$HOME/.nvm/nvm.sh"; nvm install 20 && nvm use 20; fi
+        - node -v
+        - npm --prefix Frontend install --include=optional --no-audit --no-fund
+        - npm --prefix Backend install --no-audit --no-fund
+    build:
+      commands:
+        - npm run build
+  artifacts:
+    baseDirectory: dist
+    files:
+      - '**/*'
+  cache:
+    paths:
+      - Frontend/node_modules/**/*
+      - Backend/node_modules/**/*

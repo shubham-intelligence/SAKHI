@@ -1,0 +1,14 @@
+{
+  "name": "sakhi-codewizz",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "Frontend",
+    "Backend"
+  ],
+  "scripts": {
+    "build": "npm --prefix Backend run build && npm --prefix Frontend run build && node -e \"const fs=require('fs'); fs.rmSync('dist', {recursive:true, force:true}); fs.cpSync('Frontend/dist', 'dist', {recursive:true});\"",
+    "dev": "npm --prefix Frontend run dev",
+    "test": "npm --prefix Frontend test"
+  }
+}

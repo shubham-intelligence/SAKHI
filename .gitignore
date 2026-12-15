@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Production builds
+dist/
+**/dist/
+build/
+**/build/
+
+# Environment files
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+!**/.env.example
+
+# Local SQLite databases & journals
+*.db
+*.db-journal
+prisma/*.db
+prisma/*.db-journal
+**/prisma/*.db
+**/prisma/*.db-journal
+
+# Logs & temp
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.DS_Store
+Thumbs.db
+.cache/
+.tempmediaStorage/
+**/.tempmediaStorage/
+
+# Local database & temp user stores
+*.local
+.sakhi-users.json
+*/.sakhi-users.json
